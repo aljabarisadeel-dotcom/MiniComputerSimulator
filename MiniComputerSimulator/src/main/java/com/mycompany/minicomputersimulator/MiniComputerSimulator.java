@@ -12,12 +12,16 @@ public class MiniComputerSimulator {
       
         CPU cpu = new CPU("Intel i5", 6, 3.5);
         RAM ram = new RAM(16);
-        Storage storage = new Storage("Hard Disk", 500);
+        Storage storage = new HDD("Hard Disk", 500);
 
-    
+        
         Computer computer = new Computer(
-            "My Computer", cpu, ram, storage
+                "My Computer", cpu, ram, storage
         );
+
+        
+        Printer printer = new Printer("HP Printer");
+        Keyboard keyboard = new Keyboard("Logitech Keyboard");
 
         int choice;
 
@@ -33,6 +37,17 @@ public class MiniComputerSimulator {
             System.out.println("7. Display Storage Information");
             System.out.println("8. Store Data");
             System.out.println("9. Remove Data");
+            System.out.println("10. Read Storage Data");
+            System.out.println("11. Write Storage Data");
+            System.out.println("12. Connect Printer");
+            System.out.println("13. Connect Keyboard");
+            System.out.println("14. Disconnect Printer");
+            System.out.println("15. Disconnect Keyboard");
+            System.out.println("16. Display Connected Devices");
+            System.out.println("17. Replace Storage with HDD");
+            System.out.println("18. Replace Storage with SSD");
+            System.out.println("19. Upgrade RAM");
+            System.out.println("20. Replace CPU");
             System.out.println("0. Exit");
 
             System.out.print("Choose an option: ");
@@ -61,21 +76,21 @@ public class MiniComputerSimulator {
                     break;
 
                 case 4:
-                    ram.displayMemoryInfo();
+                    computer.getRam().displayMemoryInfo();
                     break;
 
                 case 5:
                     System.out.print("Enter amount of RAM to allocate: ");
 
                     if (!input.hasNextDouble()) {
-                        System.out.println("Please enter a valid amount!");
+                        System.out.println("Invalid amount!");
                         input.next();
                         break;
                     }
 
                     double allocate = input.nextDouble();
 
-                    if (ram.allocateMemory(allocate)) {
+                    if (computer.getRam().allocateMemory(allocate)) {
                         System.out.println("Memory allocated successfully.");
                     } else {
                         System.out.println("Memory allocation failed.");
@@ -86,14 +101,14 @@ public class MiniComputerSimulator {
                     System.out.print("Enter amount of RAM to release: ");
 
                     if (!input.hasNextDouble()) {
-                        System.out.println("Please enter a valid amount!");
+                        System.out.println("Invalid amount!");
                         input.next();
                         break;
                     }
 
                     double release = input.nextDouble();
 
-                    if (ram.releaseMemory(release)) {
+                    if (computer.getRam().releaseMemory(release)) {
                         System.out.println("Memory released successfully.");
                     } else {
                         System.out.println("Memory release failed.");
@@ -101,21 +116,21 @@ public class MiniComputerSimulator {
                     break;
 
                 case 7:
-                    storage.displayStorageInfo();
+                    computer.getStorage().displayStorageInfo();
                     break;
 
                 case 8:
                     System.out.print("Enter amount of data to store: ");
 
                     if (!input.hasNextDouble()) {
-                        System.out.println("Please enter a valid amount!");
+                        System.out.println("Invalid amount!");
                         input.next();
                         break;
                     }
 
                     double store = input.nextDouble();
 
-                    if (storage.storeData(store)) {
+                    if (computer.getStorage().storeData(store)) {
                         System.out.println("Data stored successfully.");
                     } else {
                         System.out.println("Storage operation failed.");
@@ -126,18 +141,68 @@ public class MiniComputerSimulator {
                     System.out.print("Enter amount of data to remove: ");
 
                     if (!input.hasNextDouble()) {
-                        System.out.println("Please enter a valid amount!");
+                        System.out.println("Invalid amount!");
                         input.next();
                         break;
                     }
 
                     double remove = input.nextDouble();
 
-                    if (storage.removeData(remove)) {
+                    if (computer.getStorage().removeData(remove)) {
                         System.out.println("Data removed successfully.");
                     } else {
                         System.out.println("Remove operation failed.");
                     }
+                    break;
+
+                case 10:
+                    computer.readStorageData();
+                    break;
+
+                case 11:
+                    computer.writeStorageData();
+                    break;
+
+                case 12:
+                    computer.connectDevice(printer);
+                    break;
+
+                case 13:
+                    computer.connectDevice(keyboard);
+                    break;
+
+                case 14:
+                    computer.disconnectDevice(printer);
+                    break;
+
+                case 15:
+                    computer.disconnectDevice(keyboard);
+                    break;
+
+                case 16:
+                    computer.displayConnectedDevices();
+                    break;
+
+                case 17:
+                    computer.replaceStorage(
+                            new HDD("New Hard Disk", 500)
+                    );
+                    break;
+
+                case 18:
+                    computer.replaceStorage(
+                            new SSD("New SSD", 1000)
+                    );
+                    break;
+
+                case 19:
+                    computer.replaceRAM(new RAM(32));
+                    break;
+
+                case 20:
+                    computer.replaceCPU(
+                            new CPU("Intel i7", 8, 4.0)
+                    );
                     break;
 
                 case 0:
@@ -153,4 +218,3 @@ public class MiniComputerSimulator {
         input.close();
     }
 }
-

@@ -47,7 +47,7 @@ public class RAM {
         return totalCapacity - usedMemory;
     }
 
-    // Display RAM information
+    
     public void displayMemoryInfo() {
         System.out.println("Total RAM: " + totalCapacity + " GB");
         System.out.println("Used RAM: " + usedMemory + " GB");
